@@ -1,0 +1,35 @@
+class UserModel {
+  final int id;
+  final String? name;
+  final String? email;
+  final String? token;
+  final String? createdAt;
+
+  UserModel({
+    required this.id,
+    this.name,
+    this.email,
+    this.token,
+    this.createdAt,
+  });
+
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      id: json['id'],
+      name: json['name'],
+      email: json['email'],
+      token: json['token'],
+      createdAt: json['created_at'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'token': token,
+      'created_at': createdAt,
+    };
+  }
+}
