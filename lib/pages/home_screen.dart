@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:wfh_attendance/blocs/login/login_bloc.dart';
 import 'package:wfh_attendance/pages/attendance_history_screen.dart';
+import 'package:wfh_attendance/pages/leave_screen.dart';
 import 'package:wfh_attendance/pages/profile_scren.dart';
 import 'package:wfh_attendance/repositories/attandance_repository.dart';
 
@@ -151,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHeader(String date) {
-    return Row(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         const Text(
@@ -256,6 +257,13 @@ class _HomeScreenState extends State<HomeScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (_) =>  AttendanceHistoryScreen(token: widget.token,)),
+          );
+        }),
+        const SizedBox(width: 16),
+        _menuButton(Icons.calendar_month, 'Leave', () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => LeaveScreen(token: widget.token)),
           );
         }),
         const SizedBox(width: 16),
